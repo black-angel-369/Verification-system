@@ -258,6 +258,12 @@ app.mount(
     name="static",
 )
 
+@app.get("/", include_in_schema=False)
+async def home():
+    return RedirectResponse(
+        url="/admin/login",
+        status_code=302,
+    )
 
 @app.get("/healthz")
 async def health():
