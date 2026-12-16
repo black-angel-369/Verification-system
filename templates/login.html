@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VulnScope Verification / Admin sign in</title>
+<link rel="stylesheet" href="/static/admin.css">
+</head>
+<body>
+  <main class="panel login-panel">
+    <div class="eyebrow">VULNSCOPE / VERIFICATION</div>
+    <h1>Administrator sign in</h1>
+    <p class="muted">Manage subscriber access and approved scan targets.</p>
+    {% if error %}<p class="alert" role="alert">{{ error }}</p>{% endif %}
+    {% if not configured %}<p class="alert" role="alert">Set the admin credentials and session secret in the service environment.</p>{% endif %}
+    <form action="/admin/login" method="post">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <label>Username<input name="username" autocomplete="username" required maxlength="64"></label>
+      <label>Password<input type="password" name="password" autocomplete="current-password" required maxlength="1024"></label>
+      <button type="submit" {% if not configured %}disabled{% endif %}>Sign in</button>
+    </form>
+  </main>
+</body>
+</html>

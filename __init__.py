@@ -1,0 +1,1 @@
+"""Standalone account and subscription verification service."""
